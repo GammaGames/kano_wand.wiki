@@ -18,3 +18,6 @@
 
 7. There are a lot more instance variables and functions that aren't documented here, why aren't they?
     * Any variables or methods that start with an underscore are meant to be "private" and shouldn't be messed with directly. Methods like `handleNotification` and `handleDiscovery` are carried over from bluepy, and also should not be messed with.
+
+8. The wand doesn't show that it's disconnected when it disconnects due to inactivity. Why?
+    * As far as I can tell the wand doesn't send any signal when it diconnects. I would recommend setting a automatic timeout that checks if the wand is still connected (by using `get_organization` or a similar function) and disconnecting on an error. 
